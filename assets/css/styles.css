@@ -1,0 +1,175 @@
+:root {
+  --navy: #10233d;
+  --paper: #f2f4f7;
+  --ink: #243247;
+  --link: #245b91;
+  --line: #d7dfe8;
+  --white: #ffffff;
+  --container: 68rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.65 "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, h3 { line-height: 1.15; }
+h2, h3 { color: var(--navy); }
+h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); }
+h3 { font-size: 1.125rem; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .125em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.container {
+  width: min(var(--container), calc(100% - clamp(2rem, 9vw, 7rem)));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: .75rem auto auto .75rem;
+  padding: .5rem 1rem;
+  color: var(--navy);
+  background: var(--white);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header, .hero, .site-footer {
+  color: var(--white);
+  background: var(--navy);
+}
+
+.site-header { border-bottom: 1px solid rgb(255 255 255 / 18%); }
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 2rem;
+  padding-block: .85rem;
+}
+
+.header-inner ul, .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.header-inner a, .contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  color: inherit;
+}
+
+.header-inner a { text-decoration: none; }
+.header-inner a:hover { text-decoration: underline; }
+.site-name { font-weight: 700; }
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 9vw, 7rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 6vw, 4.6rem);
+  letter-spacing: -.045em;
+}
+
+.hero-lead {
+  margin-top: .75rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+  font-weight: 600;
+}
+
+.hero-summary {
+  max-width: 47ch;
+  margin-top: 1rem;
+  color: #d7dfe8;
+}
+
+.headshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 26rem;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  object-position: 54% center;
+  border-radius: .5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.65rem;
+}
+
+.button {
+  padding: .65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .15s ease;
+}
+
+.button:hover { background: var(--line); }
+.button:focus-visible { outline-color: var(--white); }
+.button-secondary { border-color: #b4c3d6; background: transparent; color: var(--white); }
+.button-secondary:hover { background: rgb(255 255 255 / 12%); }
+
+.content-section {
+  padding-block: clamp(2.5rem, 6vw, 4.25rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.content-section:last-child { border: 0; }
+.content-section > h2 { margin-bottom: 1.5rem; }
+.entry + .entry { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .25rem 1.5rem;
+}
+
+.organization { margin-top: .2rem; font-weight: 600; }
+.date { flex-shrink: 0; font-size: .9375rem; }
+.details { max-width: 76ch; margin-top: .6rem; padding-inline-start: 1.2rem; }
+.details li + li { margin-top: .3rem; }
+.honors-title { margin-top: 1.35rem; }
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+.skills dt { font-weight: 700; color: var(--navy); }
+.skills dd { margin-top: .2rem; }
+.site-footer { padding-block: 2.5rem; }
+.site-footer h2 { color: inherit; margin-bottom: .5rem; }
+.contact-links a { overflow-wrap: anywhere; display: inline-block; padding-block: .45rem; }
+
+@media (max-width: 44rem) {
+  .hero-inner, .skills { grid-template-columns: 1fr; }
+  .entry-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}
